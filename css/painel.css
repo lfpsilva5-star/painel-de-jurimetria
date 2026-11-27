@@ -132,6 +132,18 @@ details.filtros[open] summary::after{content:"－"}
 .secoes{display:flex;gap:4px;flex-wrap:wrap}
 .secoes button{border:0;background:transparent;color:var(--caneta);font-size:12px;padding:2px 4px}
 .folha-rolo{flex:1;overflow:auto;padding:24px 22px 60px;position:relative}
+.resumo{background:var(--papel);max-width:760px;margin:0 auto 16px;border:1px solid var(--linha);border-left:3px solid var(--caneta);border-radius:4px;padding:10px 16px 12px}
+.resumo summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style-position:outside}
+.resumo summary .rot{color:var(--caneta)}
+.resumo .rs-b{display:grid;gap:4px;margin-top:12px}
+.resumo p{margin:0}
+.rs-em{font:14.5px/1.55 var(--f-texto)}
+.rs-em.curta{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.resumo .rs-b>.btn{justify-self:start;padding-left:0}
+.rs-f{display:block;width:100%;text-align:left;border:0;border-radius:3px;background:transparent;color:var(--tinta);font:14.5px/1.55 var(--f-texto);padding:3px 6px;margin-left:-6px;cursor:pointer}
+.rs-f:hover,.rs-f:focus-visible{background:var(--caneta-suave)}
+.rs-nota{margin-top:10px!important}
+.folha .rs{background:var(--caneta-suave);box-shadow:0 0 0 2px var(--caneta-suave);border-radius:2px}
 .folha{background:var(--papel);max-width:760px;margin:0 auto;padding:44px 56px 56px;box-shadow:var(--sombra);border:1px solid var(--linha);font:16px/1.7 var(--f-texto);white-space:pre-wrap;overflow-wrap:anywhere}
 .folha .sec{display:block;font:600 12px var(--f-rot);letter-spacing:.08em;color:var(--tinta-2);margin-top:6px}
 mark.m{background:linear-gradient(100deg,transparent 1%,var(--marca) 3%,var(--marca) 97%,transparent 99%);color:var(--marca-tinta);padding:0 1px;border-radius:2px}
@@ -307,7 +319,7 @@ table.gr .num{text-align:right;font-family:var(--f-mono);font-variant-numeric:ta
   html[data-uw] .leitura{grid-template-columns:minmax(300px,.7fr) minmax(480px,1.5fr) minmax(420px,1.3fr) minmax(560px,1.7fr)}
   html[data-uw] .leitura .trechos-col{display:flex}
   html[data-uw] .ferr [data-aba="trechos"]{display:none}
-  html[data-uw] .folha{max-width:860px}
+  html[data-uw] .folha,html[data-uw] .resumo{max-width:860px}
   html[data-uw] .trechos{max-width:none}
   html[data-uw] .ficha-rolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-content:start}
   html[data-uw] .fcol{display:block;min-width:0}
@@ -337,6 +349,7 @@ table.gr .num{text-align:right;font-family:var(--f-mono);font-variant-numeric:ta
   .leitura .col.ativa{display:flex}
   .leitura .ficha{max-height:none}
   .folha{padding:24px 18px}
+  .resumo{padding:10px 12px}
   .folha-rolo{padding:12px 0 40px}
   .celtabs{display:flex;gap:4px;padding:8px max(16px,env(safe-area-inset-left,0px));background:var(--superficie);border-bottom:1px solid var(--linha)}
   .celtabs button{flex:1;border:1px solid var(--linha);background:var(--papel);border-radius:3px;padding:6px}

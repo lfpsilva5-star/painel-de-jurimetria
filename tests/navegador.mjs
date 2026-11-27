@@ -36,6 +36,14 @@ await t("junta codificações por carimbo",async()=>igual(await page.evaluate(()
   return [p.rev[1].a.c,p.rev[1].b.c,p.rev[1].c.c,p.rev[2].a.c,p.cons.a.c,r1.r1,r2.r1,r2.r2,r2.cons]}),["Z","Y","Q","K","X",{novos:1,atual:1},{novos:0,atual:0},{novos:0,atual:0},{novos:0,atual:0}]));
 await t("kappa e qui-quadrado",async()=>{const r=await page.evaluate(()=>{const k=kappaFull([["a","a"],["a","b"],["b","b"],["b","b"]]);const i=indep([[10,20],[30,5]]);return [k.k,i.chi,i.fisher]});verd(Math.abs(r[0]-0.5)<1e-9,"kappa "+r[0]);verd(r[1]>15&&r[2]<0.001,"chi "+r[1])});
 
+await t("resumo: frases, abreviações e seções",async()=>igual(await page.evaluate(()=>{
+  const F=rsFrases("Conforme o art. 155 do CP, o furto se consuma com a posse. Fls. 10 dos autos. O réu, Sr. Fulano, nega.\n\nNovo parágrafo sem ponto");
+  const t="EMENTA\nFURTO. INSIGNIFICÂNCIA. Recurso desprovido.\n\nRELATÓRIO\nA defesa recorre da sentença condenatória e pede a absolvição pela atipicidade material da conduta.\n\nV O T O\nO valor subtraído supera o parâmetro de dez por cento do salário mínimo adotado pela turma. A reincidência específica do réu demonstra habitualidade delitiva incompatível com a bagatela. Por isso, a insignificância não se aplica ao caso concreto dos autos.\n\nDISPOSITIVO\nAnte o exposto, nego provimento ao recurso.";
+  const R=resumoTexto(t);
+  return [F.map(f=>f.s),R.secoes,R.ementa,R.resultado.map(f=>f.s),R.frases.length>0&&R.frases.every(f=>t.slice(f.a,f.z).replace(/\s+/g," ")===f.s)]}),
+  [["Conforme o art. 155 do CP, o furto se consuma com a posse.","Fls. 10 dos autos.","O réu, Sr. Fulano, nega.","Novo parágrafo sem ponto"],["ementa","relatorio","voto","dispositivo"],"FURTO. INSIGNIFICÂNCIA. Recurso desprovido.",["Ante o exposto, nego provimento ao recurso."],true]));
+await t("resumo de texto sem seções",async()=>{const r=await page.evaluate(()=>{const t="O juiz analisou o pedido de liberdade provisória formulado pela defesa do acusado. A prisão preventiva foi decretada para garantia da ordem pública diante da gravidade concreta. Não há fatos novos capazes de alterar o quadro que justificou a custódia cautelar. Assim, indefiro o pedido de revogação da prisão preventiva do acusado.";const R=resumoTexto(t);return [R.ementa,R.resultado.length,R.frases.length]});igual(r,["",1,2])});
+
 console.log("exemplo");
 await page.click("#abre-exemplo");await page.waitForSelector(".leitura .item");
 await t("fila com 18 decisões",async()=>verd((await page.textContent("#contagem")).startsWith("18 decisões")));
@@ -43,6 +51,9 @@ await page.waitForSelector("#folha mark.m");
 await t("marca-texto nos termos",async()=>verd(await page.locator("#folha mark.m").count()>=2));
 await t("destaque das normas",async()=>verd(await page.locator("#folha mark.n").count()>=1));
 await t("ficha com livro e campos",async()=>{verd(await page.locator("#ficha-col .chip.c.lin").count()===4,"4 códigos");verd((await page.textContent("#ficha-col")).includes("Resultado para o réu"))});
+await t("caixa de resumo com ementa, resultado e frases",async()=>{await page.waitForSelector("#resumo",{state:"attached"});const tx=await page.textContent("#resumo");
+  verd(tx.includes("PRINCÍPIO DA INSIGNIFICÂNCIA")&&tx.includes("dar provimento ao recurso"),"conteúdo: "+tx.slice(0,200));verd(await page.locator("#resumo .rs-f").count()>=3,"frases")});
+await t("clique na frase do resumo realça o texto",async()=>{await page.locator("#resumo .rs-f").last().click();await page.waitForSelector("#folha .rs");verd((await page.textContent("#folha .rs")).length>20)});
 await page.screenshot({path:join(saida,"leitura.png")});
 await page.keyboard.press("1");
 await t("atalho 1 grava o primeiro código",async()=>{await page.waitForFunction(()=>meu(S.sel)?.c==="APL");});

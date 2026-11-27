@@ -1,5 +1,5 @@
 "use strict";
-/* Leitura: fila de decisões, folha com o texto (marca-texto nos termos de busca) e trechos. */
+/* Leitura: fila de decisões, folha com o texto (marca-texto nos termos de busca), resumo extrativo e trechos. */
 function vistaLeitura(m){
   if(!$(".leitura")){
     m.innerHTML=`<div class="celtabs so-celular" role="tablist"><button data-cel="fila">Fila</button><button data-cel="folha">Decisão</button><button data-cel="ficha">Ficha</button></div>
@@ -122,18 +122,19 @@ function desenhaFolha(){
   if(t==null){rolo.innerHTML=`<div class="carregando">Abrindo o texto…</div>`;return}
   if(!c.tx){rolo.innerHTML=`<div class="vazio"><div><b>Sem texto importado para esta decisão.</b><span>Acrescente o arquivo <span class="mono">${esc(c.id)}.txt</span> em Projeto › Textos. A decisão continua na fila e pode ser codificada.</span></div></div>`;return}
   if(S.aba==="trechos"){rolo.innerHTML=htmlTrechos(c,t);rolo.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{S.aba="teor";desenhaFolha();irPara(+b.dataset.ir,t)});return}
-  rolo.innerHTML=`<article class="folha" id="folha">${montaTexto(t,c)}</article>`;
+  if(S.rsAlvo&&S.rsAlvo.id!==c.id)S.rsAlvo=null;
+  rolo.innerHTML=`${htmlResumo(c,t)}<article class="folha" id="folha">${montaTexto(t,c)}</article>`;ligaResumo(c,t);
   const ms=rolo.querySelectorAll("mark.m");
   $("#nav-m").innerHTML=ms.length?`<span>menção <b id="mi">${Math.min(S.mAtual+1,ms.length)}</b> de ${ms.length}</span><button id="mp" aria-label="Menção anterior" title="Menção anterior (Shift+N)">‹</button><button id="mn" aria-label="Próxima menção" title="Próxima menção (N)">›</button>`:'<span>nenhum termo de busca no texto</span>';
-  if(ms.length){$("#mp").onclick=()=>menc(-1);$("#mn").onclick=()=>menc(1);menc(0,true)}
+  if(ms.length){$("#mp").onclick=()=>menc(-1);$("#mn").onclick=()=>menc(1);menc(0,true,!!$("#resumo")?.open&&S.mAtual===0)}
   const secs=[...rolo.querySelectorAll(".sec")];
   $("#secoes").innerHTML=secs.map((s,i)=>`<button data-s="${i}">${esc(s.textContent.trim().split(/\s/)[0].toLowerCase())}</button>`).join("");
   $("#secoes").onclick=e=>{const b=e.target.closest("button");if(b)secs[+b.dataset.s].scrollIntoView({block:"start",behavior:"smooth"})};
 }
-function menc(d,inicial){const ms=document.querySelectorAll("#folha mark.m");if(!ms.length)return;
+function menc(d,inicial,semRolar){const ms=document.querySelectorAll("#folha mark.m");if(!ms.length)return;
   S.mAtual=inicial?Math.min(S.mAtual,ms.length-1):(S.mAtual+d+ms.length)%ms.length;
   ms.forEach(m=>m.classList.remove("atual"));const m=ms[S.mAtual];m.classList.add("atual");
-  m.scrollIntoView({block:"center",behavior:inicial?"auto":"smooth"});
+  if(!semRolar)m.scrollIntoView({block:"center",behavior:inicial?"auto":"smooth"});
   const mi=$("#mi");if(mi)mi.textContent=S.mAtual+1}
 /* vai à primeira menção dentro do i-ésimo trecho */
 function irPara(i,t){
@@ -148,12 +149,14 @@ function montaTexto(t,c){
   if(S.rx.termos)for(const m of t.matchAll(S.rx.termos))if(m[0])R.push([m.index,m.index+m[0].length,"m"]);
   if(S.rx.normas)for(const m of t.matchAll(S.rx.normas))if(m[0])R.push([m.index,m.index+m[0].length,"n"]);
   for(const m of t.matchAll(SECOES))R.push([m.index,m.index+m[0].length,"sec"]);
+  if(S.rsAlvo?.id===c.id)R.push([S.rsAlvo.a,S.rsAlvo.z,"rs"]);
   const r=meu(c.id);if(r&&r.tk){const rx=rxFrase(r.tk);const m=rx&&t.match(rx);if(m)R.push([m.index,m.index+m[0].length,"tku"])}
   const b=new Set([0,t.length]);R.forEach(([a,z])=>{b.add(a);b.add(z)});const pts=[...b].sort((x,y)=>x-y);
   let h="";
   for(let i=0;i<pts.length-1;i++){const a=pts[i],z=pts[i+1];if(a===z)continue;
     const cl=R.filter(x=>x[0]<=a&&x[1]>=z).map(x=>x[2]);let s=esc(t.slice(a,z));
     if(cl.includes("tku"))s=`<span class="tku" title="Seu trecho-chave">${s}</span>`;
+    if(cl.includes("rs"))s=`<span class="rs">${s}</span>`;
     if(cl.includes("m"))s=`<mark class="m">${s}</mark>`;
     if(cl.includes("n"))s=`<mark class="n">${s}</mark>`;
     if(cl.includes("sec"))s=`<span class="sec">${s}</span>`;

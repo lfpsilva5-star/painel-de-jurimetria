@@ -42,6 +42,10 @@ Com as duas codificações juntas, a ficha mostra a comparação e permite regis
 
 O pacote também é a cópia de segurança: limpar os dados do navegador apaga os projetos guardados nele.
 
+### Resumo do inteiro teor
+
+Na leitura, a aba Texto abre com uma caixa de resumo acima da decisão, montada por script, sem IA e sem internet: nada é escrito pelo painel, só copiado do texto. A caixa traz a ementa, quando o texto a tem; o resultado, tirado do acórdão e do dispositivo ou, na falta deles, da última frase com verbo decisório (dar ou negar provimento, absolver, condenar, conceder, denegar, julgar procedente etc.); e as frases centrais da fundamentação, escolhidas pela centralidade no texto (TF-IDF e cosseno, à moda do TextRank), pela semelhança com a ementa e pela presença dos termos de busca, com descarte das redundantes. O mesmo texto gera sempre o mesmo resumo, e um clique em qualquer frase leva a ela no texto. A caixa pode ser recolhida, e o painel lembra a escolha.
+
 ### Codificação em lote na tabela
 
 Na aba Tabela, depois de filtrar (por exemplo, reincidente = sim), escolha um código do livro e aplique-o de uma vez a todas as decisões que o filtro mostra. Por padrão, o lote só preenche as decisões que ainda não têm o seu código; para trocar também os códigos já dados, marque a opção de substituir. Antes de gravar, o painel informa quantas decisões serão alteradas, e o botão Desfazer devolve cada uma ao estado anterior. Os códigos aplicados assim ficam marcados como codificados em lote, e a análise de concordância permite excluí-los do cálculo.
@@ -65,6 +69,7 @@ js/importa.js         leitura de CSV, XLSX, TXT e ZIP; livro de códigos e campo
 js/app.js             estado, gravação, filtros e rotas
 js/leitura.js         fila, texto com marca-texto, trechos, teclado
 js/ficha.js           ficha de codificação, comparação e consenso
+js/resumo.js          resumo extrativo do inteiro teor
 js/tabela.js          tabela com colunas escolhidas, código em lote e confirmação da sugestão
 js/progresso.js       progresso, kappa e exportação da base revisada
 js/troca.js           arquivo de codificação e pacote do projeto
