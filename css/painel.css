@@ -217,7 +217,11 @@ textarea{min-height:58px;font:14px/1.5 var(--f-texto)}
 .tg select{border:1px solid var(--linha);background:var(--papel);border-radius:3px;font:500 12px var(--f-mono);padding:2px 2px;width:100%}
 .tg .td{box-sizing:border-box;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;font-size:12.5px}
 .colsel{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;padding-top:8px}
-.lote{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.lote{display:grid;gap:6px;font-size:12.5px}
+.lote-l{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lote-l:empty{display:none}
+.lote-l label{display:inline-flex;gap:6px;align-items:center}
+.lote-l select{border:1px solid var(--linha-forte);background:var(--papel);border-radius:4px;font:500 12.5px var(--f-mono);padding:4px 6px;max-width:100%}
 .confirma{background:var(--ambar-suave);border:1px solid var(--ambar);border-radius:4px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
 /* grupos e progresso */

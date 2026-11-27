@@ -42,6 +42,10 @@ Com as duas codificações juntas, a ficha mostra a comparação e permite regis
 
 O pacote também é a cópia de segurança: limpar os dados do navegador apaga os projetos guardados nele.
 
+### Codificação em lote na tabela
+
+Na aba Tabela, depois de filtrar (por exemplo, reincidente = sim), escolha um código do livro e aplique-o de uma vez a todas as decisões que o filtro mostra. Por padrão, o lote só preenche as decisões que ainda não têm o seu código; para trocar também os códigos já dados, marque a opção de substituir. Antes de gravar, o painel informa quantas decisões serão alteradas, e o botão Desfazer devolve cada uma ao estado anterior. Os códigos aplicados assim ficam marcados como codificados em lote, e a análise de concordância permite excluí-los do cálculo.
+
 ### Análises
 
 Associação entre variáveis (qui-quadrado, Fisher, Monte Carlo, V de Cramér, resíduos ajustados), série no tempo com intervalos de Wilson e teste de Cochran-Armitage, concordância entre codificações (kappa de Cohen, alfa de Krippendorff, PABAK), palavras em contexto, vocabulário e palavras-chave (G² e Log Ratio), colocações, rede de colocações, pacotes lexicais, dicionários de modalização e padrões por expressão regular. Dicionários e padrões são editáveis e ficam guardados no projeto. Cada resultado traz uma nota metodológica e exporta tabela (.csv), figura (.svg e .png) e nota (.md).
@@ -61,7 +65,7 @@ js/importa.js         leitura de CSV, XLSX, TXT e ZIP; livro de códigos e campo
 js/app.js             estado, gravação, filtros e rotas
 js/leitura.js         fila, texto com marca-texto, trechos, teclado
 js/ficha.js           ficha de codificação, comparação e consenso
-js/tabela.js          tabela com colunas escolhidas e confirmação em lote
+js/tabela.js          tabela com colunas escolhidas, código em lote e confirmação da sugestão
 js/progresso.js       progresso, kappa e exportação da base revisada
 js/troca.js           arquivo de codificação e pacote do projeto
 js/projeto.js         telas de início, criação e configuração

@@ -55,6 +55,26 @@ await t("gravação persiste após recarregar",async()=>{await page.evaluate(()=
 
 console.log("vistas");
 for(const v of ["tabela","progresso","projeto"]){await t("abre "+v,async()=>{await page.evaluate(v=>location.hash=v,v);await page.waitForTimeout(250);verd((await page.textContent("#main")).length>100);await page.screenshot({path:join(saida,v+".png"),fullPage:false})})}
+console.log("código em lote na tabela");
+await page.evaluate(()=>location.hash="tabela");await page.waitForSelector("#lcod-sel");
+const codigos=()=>page.evaluate(()=>["1001","1002","1005","1008","1010","1013","1016"].map(id=>[meu(id)?.c||null,!!meu(id)?.lote]));
+const antesLote=await codigos();
+await page.click("#tdet summary");await page.selectOption('#tgrade select[data-k="x:reincidente"]',"sim");await page.waitForTimeout(150);
+await t("filtro reincidente mostra 6",async()=>igual(await page.evaluate(()=>TL.length),6));
+await t("aplica EXC só às sem código",async()=>{
+  await page.selectOption("#lcod-sel","EXC");verd((await page.textContent("#lcod-ir")).includes("Aplicar a 5"),"botão "+await page.textContent("#lcod-ir"));
+  await page.click("#lcod-ir");await page.click("#lcod-ok");
+  igual(await codigos(),[antesLote[0],antesLote[1],["EXC",true],["EXC",true],["EXC",true],["EXC",true],["EXC",true]]);
+  await page.screenshot({path:join(saida,"tabela-lote.png")})});
+await t("desfaz o lote",async()=>{await page.click("#lote-desfaz");await page.waitForTimeout(100);igual(await codigos(),antesLote)});
+await t("aplica EXC substituindo o código já dado",async()=>{
+  await page.selectOption("#lcod-sel","EXC");await page.check("#lcod-subs");verd((await page.textContent("#lcod-ir")).includes("Aplicar a 6"));
+  await page.click("#lcod-ir");verd((await page.textContent("#lote-cod")).includes("passa a EXC"),"aviso de substituição");await page.click("#lcod-ok");
+  igual((await codigos()).slice(1).map(x=>x[0]),["EXC","EXC","EXC","EXC","EXC","EXC"]);
+  await page.click("#lote-desfaz");await page.waitForTimeout(100);igual(await codigos(),antesLote)});
+await page.click("#limpa-f");await page.waitForTimeout(100);
+await t("filtro limpo volta a 18",async()=>igual(await page.evaluate(()=>TL.length),18));
+
 console.log("análises");
 await page.evaluate(()=>location.hash="analises");await page.waitForSelector("#an-nav button");
 const subs=await page.evaluate(()=>AN_SUBS.map(x=>x[0]));

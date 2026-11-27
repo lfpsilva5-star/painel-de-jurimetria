@@ -5,7 +5,7 @@ const S={proj:null,cfg:null,casos:[],byId:new Map(),textos:new Map(),todos:null,
   view:"inicio",sel:null,lista:[],aba:"teor",mAtual:0,celAba:"fila",
   f:{q:"",sit:"todos",ordem:"ordem",ids:"",x:{}},
   eu:1,cego:true,rev:{1:{},2:{}},cons:{},rx:{termos:null,normas:null},
-  tcols:null,tsort:["ordem",1],loteConf:false,ultimo:null,pend:false,erro:null,uw:false};
+  tcols:null,tsort:["ordem",1],loteConf:false,loteCod:null,loteFeito:null,ultimo:null,pend:false,erro:null,uw:false};
 
 /* ---------- vocabulário do projeto ---------- */
 const LIVRO=()=>S.cfg?.livro||[];
@@ -26,7 +26,7 @@ async function abreProjeto(id){
   S.rev=p.rev||{1:{},2:{}};S.rev[1]??={};S.rev[2]??={};S.cons=p.cons||{};
   S.textos=new Map();S.todos=null;S.sel=null;S.f={q:"",sit:"todos",ordem:"ordem",ids:"",x:{}};
   const pref=lsGet("painel-pref-"+id,{});S.eu=pref.eu===2?2:1;S.cego=pref.cego!==false;
-  S.tcols=null;S.ultimo=p.atualizado||null;
+  S.tcols=null;S.loteCod=null;S.loteFeito=null;S.ultimo=p.atualizado||null;
   aplicaTermos();lsSet("painel-ultimo",id);
   document.title=S.cfg.nome+" · Painel de Jurimetria";
 }
