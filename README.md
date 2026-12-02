@@ -99,7 +99,7 @@ Os testes abrem o `index.html` por `file://` no Chromium, conferem as funções 
 
 Os dados de citação estão em [`CITATION.cff`](CITATION.cff); o GitHub mostra o botão "Cite this repository" a partir dele. O software está arquivado no Zenodo.
 
-> PEREIRA DA SILVA, Lucas Fernando. *Painel de Jurimetria*. Versão 1.0.0. Brasília: PPGD/UnB, 2026. Software. DOI: https://doi.org/10.5281/zenodo.24387950.
+> PEREIRA DA SILVA, Lucas Fernando. *Painel de Jurimetria*. Versão 1.0.0. Brasília: Zenodo, 2026. Software. DOI: https://doi.org/10.5281/zenodo.24387950.
 
 ## Licença
 
